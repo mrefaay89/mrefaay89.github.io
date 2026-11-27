@@ -95,3 +95,10 @@ nutanix-upgrade-aos-ahv-prism-central-lcm:
   work: Upgrade and maintenance
   downtime: Rolling. Non-migratable VMs are powered off while their host is upgraded
   tested: LCM 3.4, AOS 7.6, AHV 11.2, pc.7.6
+
+reading-nutanix-ncc-results:
+  short: Reading NCC results the right way
+  applies_to: AHV and ESXi clusters, Prism Central
+  work: Operations and troubleshooting
+  downtime: None. run_all runs only non-intrusive checks by default
+  tested: NCC 6.0.0, AOS 7.6, pc.7.6
