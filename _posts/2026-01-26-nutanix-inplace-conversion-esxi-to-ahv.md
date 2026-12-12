@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Converting a Nutanix Cluster from ESXi to AHV in Place"
-date: 2026-11-26
+date: 2026-01-26
 categories: nutanix virtualization infrastructure
 ---
 ![Nutanix in-place conversion from ESXi to AHV](/assets/images/conv_header.png)
