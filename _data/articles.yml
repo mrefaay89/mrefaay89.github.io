@@ -117,3 +117,10 @@ nutanix-move-ahv-to-ahv-re-ip:
   work: Migration automation
   downtime: The VM's normal Move cutover. The re-IP runs on its first boot on the target
   tested: Move 6.4, DR guide pc.7.5
+
+nutanix-files-smart-dr-both-sites-standby:
+  short: Smart DR with both sides on standby
+  applies_to: Nutanix Files with Smart DR, Files Manager in Prism Central
+  work: Troubleshooting and recovery
+  downtime: Users had no write access to protected shares until the workaround
+  tested: Files 5.4 guides. Incident on Files 5.2 or later
