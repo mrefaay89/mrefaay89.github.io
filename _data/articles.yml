@@ -102,3 +102,11 @@ reading-nutanix-ncc-results:
   work: Operations and troubleshooting
   downtime: None. run_all runs only non-intrusive checks by default
   tested: NCC 6.0.0, AOS 7.6, pc.7.6
+
+nsx-dfw-to-nutanix-flow-network-security:
+  short: NSX DFW to Flow Network Security
+  applies_to: VMware NSX Local Manager to AHV with Prism Central
+  work: Migration design and policy conversion
+  downtime: None for the policy migration. Policies start in Monitor mode
+  tested: FNS Next-Gen 7.5.x, Move 6.4, pc.7.5, AOS 7.5
+  series: Nutanix security
