@@ -110,3 +110,10 @@ nsx-dfw-to-nutanix-flow-network-security:
   downtime: None for the policy migration. Policies start in Monitor mode
   tested: FNS Next-Gen 7.5.x, Move 6.4, pc.7.5, AOS 7.5
   series: Nutanix security
+
+nutanix-move-ahv-to-ahv-re-ip:
+  short: Re-IP after Move, AHV to AHV
+  applies_to: AHV to AHV with Nutanix Move, Linux and Windows guests
+  work: Migration automation
+  downtime: The VM's normal Move cutover. The re-IP runs on its first boot on the target
+  tested: Move 6.4, DR guide pc.7.5
