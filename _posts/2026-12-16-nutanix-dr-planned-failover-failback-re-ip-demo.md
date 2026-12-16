@@ -11,7 +11,7 @@ I built this lab to answer a simple question: what does it take to move a runnin
 
 The video below is the whole thing, about 18 minutes, from enabling Nutanix DR on both Prism Centrals to the failback. This post is the written version: the lab, what has to be in place, each step with the exact menu path, and the things I'd check before doing it for real.
 
-<video controls preload="metadata" style="width:100%;max-width:960px;display:block;margin:0 auto;" src="/assets/videos/Nutanix%20DR%20Demo%20Final%20v12.mp4">
+<video controls preload="metadata" poster="/assets/images/dr_demo_poster.jpg" style="width:100%;max-width:960px;display:block;margin:0 auto;" src="/assets/videos/Nutanix%20DR%20Demo%20Final%20v12.mp4">
   Your browser doesn't play embedded video. The file is at /assets/videos/Nutanix%20DR%20Demo%20Final%20v12.mp4.
 </video>
 
