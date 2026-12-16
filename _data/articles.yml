@@ -124,3 +124,10 @@ nutanix-files-smart-dr-both-sites-standby:
   work: Troubleshooting and recovery
   downtime: Users had no write access to protected shares until the workaround
   tested: Files 5.4 guides. Incident on Files 5.2 or later
+
+nutanix-dr-planned-failover-failback-re-ip-demo:
+  short: DR planned failover and failback with re-IP
+  applies_to: AHV, Windows VM, Nutanix DR with two Prism Centrals
+  work: New deployment
+  downtime: The VM is moved and powered on at the other site by each planned failover and failback
+  tested: AOS 7.5, pc.7.5
