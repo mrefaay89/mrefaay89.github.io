@@ -1,0 +1,1183 @@
+WEBVTT
+
+00:00:08.800 --> 00:00:14.780
+Hello everyone, this is Mohamed Refaay, a Nutanix Multicloud Expert.
+
+00:00:14.800 --> 00:00:17.203
+Today I will build a complete Nutanix
+
+00:00:17.223 --> 00:00:20.740
+disaster recovery scenario between two sites, starting
+
+00:00:20.760 --> 00:00:23.947
+from scratch in our internal lab, so
+
+00:00:23.967 --> 00:00:28.580
+we'll configure disaster recovery between two sites,
+
+00:00:28.600 --> 00:00:32.726
+then perform a failover of one of the running
+
+00:00:32.746 --> 00:00:36.780
+VMs to the recovery site using a new virtual
+
+00:00:36.800 --> 00:00:41.010
+IP, validate that everything is working as
+
+00:00:41.030 --> 00:00:45.340
+expected, and finally perform a failback to
+
+00:00:45.360 --> 00:00:50.217
+bring the VM to the original location, so
+
+00:00:50.237 --> 00:00:54.380
+pair with me and let's get started.
+
+00:00:54.400 --> 00:00:56.220
+Let's go quickly to our lab setup, we have two
+
+00:00:56.240 --> 00:00:57.780
+sites, site A and site B, site A in our
+
+00:00:57.800 --> 00:01:00.419
+case will be the primary one, site B will
+
+00:01:00.439 --> 00:01:03.380
+be the recovery site, each site has one single
+
+00:01:03.400 --> 00:01:06.188
+cluster running on AOS version 7.5, and each
+
+00:01:06.208 --> 00:01:09.060
+cluster in each site managed by Prism Central
+
+00:01:09.080 --> 00:01:11.720
+7.5, starting with the configuration we will
+
+00:01:11.740 --> 00:01:14.500
+do pairing between the two sites, availability
+
+00:01:14.520 --> 00:01:16.614
+zones pairing between the two sites, site A
+
+00:01:16.634 --> 00:01:18.580
+and site B, and then we'll configure the
+
+00:01:18.600 --> 00:01:22.175
+replication of one VM from here to there
+
+00:01:22.195 --> 00:01:25.140
+with a new IP after the failover.
+
+00:01:25.160 --> 00:01:27.320
+The new thing needs to be considered before
+
+00:01:27.340 --> 00:01:29.500
+starting the replicating of the VM, we have
+
+00:01:29.520 --> 00:01:31.604
+to make sure that the same storage container
+
+00:01:31.624 --> 00:01:33.660
+or the storage container has the same names
+
+00:01:33.680 --> 00:01:35.510
+for site A and site B, and also the
+
+00:01:35.530 --> 00:01:38.100
+virtual machine has a static IP configured inside
+
+00:01:38.120 --> 00:01:40.995
+the Windows or the operating system, also we need
+
+00:01:41.015 --> 00:01:43.300
+to make sure that the NGT is installed,
+
+00:01:43.320 --> 00:01:45.046
+the virtual machine has an empty CD-ROM
+
+00:01:45.066 --> 00:01:47.060
+or virtual CD-ROM inside the virtual machine,
+
+00:01:47.080 --> 00:01:49.353
+to just make sure that a proper replication
+
+00:01:49.373 --> 00:01:51.540
+and failover and failback scenarios to be
+
+00:01:51.560 --> 00:01:55.100
+running on the appropriate way.
+
+00:01:55.120 --> 00:01:57.552
+Moving forward to the configuration, we need
+
+00:01:57.572 --> 00:02:00.060
+first to enable the Nutanix disaster recovery
+
+00:02:00.080 --> 00:02:02.443
+on both sites, so this is our main site and
+
+00:02:02.463 --> 00:02:04.660
+this is the DR site, how to enable this?
+
+00:02:04.680 --> 00:02:07.200
+We have on the Prism Central here, we have
+
+00:02:07.220 --> 00:02:09.860
+to go Prism Central settings and then enable
+
+00:02:09.880 --> 00:02:14.164
+disaster recovery, I think it's enabled here, we're going
+
+00:02:14.184 --> 00:02:16.580
+to check it on the DR site, this
+
+00:02:16.600 --> 00:02:19.336
+is the DR site, we'll go to settings and
+
+00:02:19.356 --> 00:02:22.780
+then enable disaster recovery, yes here it's doing
+
+00:02:22.800 --> 00:02:25.449
+some pre-checks, if it's got successfully, you simply
+
+00:02:25.469 --> 00:02:27.060
+can enable it, so we're going to
+
+00:02:27.080 --> 00:02:30.784
+enable it right now, click on enable, this
+
+00:02:30.804 --> 00:02:34.420
+pop-up just will inform you that there is
+
+00:02:34.440 --> 00:02:36.990
+some like a scaling up will be happening on
+
+00:02:37.010 --> 00:02:39.620
+the Prism Central, we'll click on enable, it
+
+00:02:39.640 --> 00:02:42.060
+will take some time to be reflected, let's see.
+
+00:02:42.080 --> 00:02:44.084
+Now we have the Prism Central on both sites
+
+00:02:44.104 --> 00:02:46.060
+are enabled, the next step is to configure
+
+00:02:46.080 --> 00:02:49.133
+the availability zones, so from the application
+
+00:02:49.153 --> 00:02:52.140
+switcher you have to select the infrastructure
+
+00:02:52.880 --> 00:02:55.246
+and then from here, from the administrator
+
+00:02:55.266 --> 00:02:57.860
+section, you will find the availability zones,
+
+00:02:57.880 --> 00:02:59.943
+here you will not find, you have to
+
+00:02:59.963 --> 00:03:02.860
+add or connect the availability zone between site
+
+00:03:02.880 --> 00:03:04.686
+A and site B, from site A I will connect
+
+00:03:04.706 --> 00:03:06.740
+to the availability zone, here I will put the
+
+00:03:06.760 --> 00:03:09.273
+IP of the Prism Central for site B and
+
+00:03:09.293 --> 00:03:12.340
+then the admin password and then we will click
+
+00:03:12.360 --> 00:03:15.413
+on connect, so now if we refresh this page,
+
+00:03:15.433 --> 00:03:18.700
+you find the DR site, it's already added here,
+
+00:03:18.720 --> 00:03:21.329
+we have here this is the DR site or site
+
+00:03:21.349 --> 00:03:24.220
+B, let's make sure that also site A is added
+
+00:03:24.240 --> 00:03:27.515
+here on site B, see both sites now it's
+
+00:03:27.535 --> 00:03:31.740
+added through the availability zones, so now after
+
+00:03:31.760 --> 00:03:34.776
+we're configuring the availability zones, the next
+
+00:03:34.796 --> 00:03:36.780
+one is to create the category and
+
+00:03:36.800 --> 00:03:40.100
+assign the VM to the category, our lab will
+
+00:03:40.120 --> 00:03:43.420
+create one category which is demo, from the
+
+00:03:43.440 --> 00:03:47.860
+application switcher here admin center and then you will find the categories, click
+
+00:03:47.880 --> 00:03:50.257
+on the new category and here I will put
+
+00:03:50.277 --> 00:03:52.900
+demo, create the new key and the value will
+
+00:03:52.920 --> 00:03:54.965
+create windows, you can later on create whatever
+
+00:03:54.985 --> 00:03:56.900
+Linux or if you have another operating system
+
+00:03:56.920 --> 00:03:59.909
+and click save then also click save, so
+
+00:03:59.929 --> 00:04:03.380
+our VM will assign directly to this category,
+
+00:04:03.400 --> 00:04:06.247
+this is the category that we are just created,
+
+00:04:06.267 --> 00:04:08.740
+next I will take the VM to this category
+
+00:04:08.760 --> 00:04:10.897
+that we are just created, from here from
+
+00:04:10.917 --> 00:04:13.700
+the application switcher click on the infrastructure
+
+00:04:13.720 --> 00:04:17.532
+and then from here in the compute port select the
+
+00:04:17.552 --> 00:04:20.660
+VMs and this is our VM that we will test
+
+00:04:21.400 --> 00:04:23.925
+or it will be assigned to the category that we
+
+00:04:23.945 --> 00:04:26.580
+are creating, from the VM you can select it from
+
+00:04:26.600 --> 00:04:29.083
+here and on this three dots click on
+
+00:04:29.103 --> 00:04:32.420
+it and this other actions then manage categories
+
+00:04:33.240 --> 00:04:34.748
+and from here just search with the
+
+00:04:34.768 --> 00:04:36.500
+category name that we just created demo
+
+00:04:37.240 --> 00:04:40.832
+and from here just add it, so simply this
+
+00:04:40.852 --> 00:04:44.180
+category now or sorry this VM now it's
+
+00:04:44.200 --> 00:04:46.475
+assigned it to this category, I will click save, so
+
+00:04:46.495 --> 00:04:48.500
+if we go back to the categories you will find
+
+00:04:48.520 --> 00:04:51.297
+this VM assigned to the category let's go quickly and
+
+00:04:51.317 --> 00:04:53.460
+check it, so if we check here we have one
+
+00:04:53.480 --> 00:04:56.020
+virtual machine and if we click on the VM you
+
+00:04:56.040 --> 00:04:58.580
+will find the VM that we are just assigned to
+
+00:04:58.600 --> 00:05:01.604
+this category, okay now after we assigned the category
+
+00:05:01.624 --> 00:05:03.620
+to the VM let's quickly check the VM
+
+00:05:03.640 --> 00:05:06.793
+settings, yeah the IP it's assigned it has a static
+
+00:05:06.813 --> 00:05:09.220
+IP and also has a empty CD room or not,
+
+00:05:10.120 --> 00:05:12.381
+let's see what the VM, okay we have
+
+00:05:12.401 --> 00:05:15.380
+the NGT uninstalled and also let's let's quick
+
+00:05:15.960 --> 00:05:18.549
+check this one, so we have here the NGT is
+
+00:05:18.569 --> 00:05:21.780
+already installed and also we need to make sure that
+
+00:05:21.800 --> 00:05:25.518
+the static IP is configured, here yes it's
+
+00:05:25.538 --> 00:05:29.700
+manually and there's this IP so let's configure
+
+00:05:29.720 --> 00:05:32.235
+the protection policy but first of all let's check
+
+00:05:32.255 --> 00:05:34.820
+the reachability of this VM, okay it's reachable on
+
+00:05:34.840 --> 00:05:37.348
+this IP, the next action is creating the
+
+00:05:37.368 --> 00:05:41.140
+protection policy, the protection policy here means starting
+
+00:05:41.160 --> 00:05:43.732
+the replication between site A and site B and
+
+00:05:43.752 --> 00:05:46.900
+in this protection policy it has the RPO configuration,
+
+00:05:47.720 --> 00:05:51.222
+so from the application switcher here selecting and
+
+00:05:51.242 --> 00:05:54.260
+the data protection section, sorry only data
+
+00:05:54.280 --> 00:05:56.807
+protection let's minimize all this, yeah and the
+
+00:05:56.827 --> 00:05:59.300
+data protection will go to protection policies,
+
+00:06:00.360 --> 00:06:02.750
+we'll start creating the protection policy for this VM
+
+00:06:02.770 --> 00:06:04.580
+that we are just assigned to the category
+
+00:06:05.480 --> 00:06:08.340
+so I will give any name for the protection
+
+00:06:08.360 --> 00:06:11.700
+policy demo here, so this is the primary location
+
+00:06:12.680 --> 00:06:16.119
+and it's running from this cluster, the VM selecting
+
+00:06:16.139 --> 00:06:18.580
+here the cluster that has the VM that
+
+00:06:18.600 --> 00:06:21.842
+will be replicated and then this is the recovery
+
+00:06:21.862 --> 00:06:24.900
+location, sorry this one and from here also I
+
+00:06:24.920 --> 00:06:27.416
+will select the cluster and I will select the
+
+00:06:27.436 --> 00:06:30.100
+first one and this option, once you complete the
+
+00:06:31.160 --> 00:06:33.523
+creation of the protection policy I'd give you two
+
+00:06:33.543 --> 00:06:35.620
+options, if you need to start it immediately
+
+00:06:35.640 --> 00:06:38.279
+once you click finish and save the application will
+
+00:06:38.299 --> 00:06:40.260
+be started immediately on the VM to be
+
+00:06:40.280 --> 00:06:42.340
+replicated from site A to site B, if you need
+
+00:06:42.360 --> 00:06:44.420
+it to be started on specific time just select
+
+00:06:44.440 --> 00:06:47.254
+from here and select whatever the time that you need
+
+00:06:47.274 --> 00:06:49.380
+the VM to be started, in our case we'll
+
+00:06:49.400 --> 00:06:52.395
+start it immediately and then click next, so here this
+
+00:06:52.415 --> 00:06:54.740
+is the configuration site A and site B and
+
+00:06:54.760 --> 00:06:56.744
+the clusters, now we'll configure the schedule schedule
+
+00:06:56.764 --> 00:06:58.020
+mean here the RPO, the required RPO
+
+00:06:58.040 --> 00:07:00.206
+for our VM that will be replicated, so once
+
+00:07:00.226 --> 00:07:02.900
+we add the primary location and the recovery location
+
+00:07:02.920 --> 00:07:05.003
+we'll configure the RPO for this one from schedule
+
+00:07:05.023 --> 00:07:06.980
+action here click on configure, so we'll select
+
+00:07:07.000 --> 00:07:10.057
+the protection type here we'll be assigned with six RPO,
+
+00:07:10.077 --> 00:07:12.420
+six hours RPO because we are running the DR
+
+00:07:13.320 --> 00:07:15.145
+with only one node cluster and we have a
+
+00:07:15.165 --> 00:07:17.220
+limitation for this one you have to configure
+
+00:07:17.240 --> 00:07:19.574
+with minimum six hours RPO, but in the real
+
+00:07:19.594 --> 00:07:22.420
+case scenarios that whatever body will it depends on
+
+00:07:22.440 --> 00:07:24.829
+the application that you will be replicated the requirement
+
+00:07:24.849 --> 00:07:26.340
+for the RPO you can configure it from
+
+00:07:26.360 --> 00:07:29.943
+here hours days or or minutes but here minutes
+
+00:07:29.963 --> 00:07:33.780
+it will be configured as starting from 60 minutes
+
+00:07:33.800 --> 00:07:35.889
+because we are configuring async, but if
+
+00:07:35.909 --> 00:07:38.420
+you configure synchronized application it can be
+
+00:07:38.520 --> 00:07:41.294
+and it can be covered starting from one minute till
+
+00:07:41.314 --> 00:07:43.540
+15, so we'll make it hours and we'll make
+
+00:07:43.560 --> 00:07:46.088
+it six hours as per our limitation and the
+
+00:07:46.108 --> 00:07:49.060
+retention type will make it as this configuration
+
+00:07:49.080 --> 00:07:52.934
+and also will keep one recovery point on both main
+
+00:07:52.954 --> 00:07:56.420
+and DR and then save schedule then click next
+
+00:07:57.080 --> 00:07:59.083
+here in this step we'll assign the VM by
+
+00:07:59.103 --> 00:08:01.460
+category we have already assigned the VM to the
+
+00:08:01.480 --> 00:08:03.542
+category so we'll add this category to the
+
+00:08:03.562 --> 00:08:06.020
+protection policies that we are currently creating
+
+00:08:06.760 --> 00:08:08.178
+so this is the protection policy or
+
+00:08:08.198 --> 00:08:09.780
+this is the category click add category
+
+00:08:10.600 --> 00:08:12.835
+so we'll find here the VM if you need to check
+
+00:08:12.855 --> 00:08:15.140
+the VM name and oldest from here this is the VM
+
+00:08:15.160 --> 00:08:17.741
+the entity name and this is the cluster and this
+
+00:08:17.761 --> 00:08:20.180
+is still not protected so once we add the the
+
+00:08:20.200 --> 00:08:22.133
+category to the protection policy once I will
+
+00:08:22.153 --> 00:08:24.260
+create the policy the replication will be started
+
+00:08:24.280 --> 00:08:27.064
+so let's see I will now click on create
+
+00:08:27.084 --> 00:08:29.940
+policy so now it will start first of all
+
+00:08:30.520 --> 00:08:32.106
+so now if you need to you
+
+00:08:32.126 --> 00:08:35.060
+can configure the replication status from here
+
+00:08:35.080 --> 00:08:37.849
+VM recovery points and you'll find the entity or
+
+00:08:37.869 --> 00:08:40.580
+VM name that we are already replicated so click
+
+00:08:40.600 --> 00:08:44.255
+on this one and from overview here you will
+
+00:08:44.275 --> 00:08:48.100
+okay so now we'll configure the recovery plan
+
+00:08:48.120 --> 00:08:51.012
+recovery plan it's include all the like it's
+
+00:08:51.032 --> 00:08:53.460
+like a runbook when you fail over the
+
+00:08:53.480 --> 00:08:56.748
+VM if this recovery plan has multiple VMs you can
+
+00:08:56.768 --> 00:08:59.700
+set like boot order for each VM and also you
+
+00:08:59.720 --> 00:09:02.410
+can set the network mapping the IP mapping if
+
+00:09:02.430 --> 00:09:05.060
+in case you re-IP the VM during the failover
+
+00:09:05.080 --> 00:09:07.341
+so it's from the data protection send as in
+
+00:09:07.361 --> 00:09:10.100
+select recovery plans and create a new recovery plan
+
+00:09:10.920 --> 00:09:13.327
+here we'll put the name and selecting the local file
+
+00:09:13.347 --> 00:09:15.380
+or the primary location and our case will be
+
+00:09:15.400 --> 00:09:18.570
+local everybody's own and the other location which is
+
+00:09:18.590 --> 00:09:21.460
+this present central and then the execution mode
+
+00:09:21.480 --> 00:09:24.970
+will be manual as we'll not configure Metro so we'll
+
+00:09:24.990 --> 00:09:27.940
+click next and from here click on the VMs at
+
+00:09:27.960 --> 00:09:30.783
+VMs and this is the VM that already replicated or
+
+00:09:30.803 --> 00:09:33.220
+has a snapshots between the two sides so I
+
+00:09:33.240 --> 00:09:36.120
+will select it click on that then click next and
+
+00:09:36.140 --> 00:09:39.140
+from here this is the network mapping and also the
+
+00:09:39.160 --> 00:09:41.442
+the IP mapping and I will I will configure it
+
+00:09:41.462 --> 00:09:43.540
+but once we select this one so figure the
+
+00:09:43.560 --> 00:09:46.397
+production network only we will not configure this
+
+00:09:46.417 --> 00:09:48.740
+one as the test is different approach and
+
+00:09:48.760 --> 00:09:51.684
+we'll go directly to a planned failover here I
+
+00:09:51.704 --> 00:09:54.820
+would select the the subnet that the VLAN already
+
+00:09:54.840 --> 00:09:57.638
+attached to it and on the other side I will
+
+00:09:57.658 --> 00:10:00.980
+select the the target subnet that the VM during the
+
+00:10:01.000 --> 00:10:03.358
+failover will map into this subnet so here
+
+00:10:03.378 --> 00:10:06.020
+enable static virtual machine IP mapping if you
+
+00:10:06.040 --> 00:10:08.102
+select it like this we have to put first here the
+
+00:10:08.122 --> 00:10:10.100
+subnets and I will put the subnet it's the same
+
+00:10:10.120 --> 00:10:12.958
+subnet as we have like some limitation in the lab
+
+00:10:12.978 --> 00:10:15.700
+so if you select this option and create it well
+
+00:10:15.720 --> 00:10:18.955
+for example the machine has a IP on the last
+
+00:10:18.975 --> 00:10:22.580
+octet at 80 and if you have different subnet here
+
+00:10:22.600 --> 00:10:24.856
+the machine will go with the last octet on
+
+00:10:24.876 --> 00:10:27.620
+the new subnet if you have for example 10.10.10.10.
+
+00:10:27.640 --> 00:10:30.938
+the network or the gateway where dot one the
+
+00:10:30.958 --> 00:10:34.180
+machine here will go with ip 10.10.10.80 it
+
+00:10:34.200 --> 00:10:36.620
+will take the same ip the last octet but with
+
+00:10:36.640 --> 00:10:39.060
+different sub but if we need to change the IP
+
+00:10:39.080 --> 00:10:41.831
+for the another one so here details and custom
+
+00:10:41.851 --> 00:10:44.180
+VM IP mapping from here we'll click out
+
+00:10:44.200 --> 00:10:46.614
+and here you will find the VM name if
+
+00:10:46.634 --> 00:10:49.180
+make sure that the NGT is installed and
+
+00:10:49.200 --> 00:10:51.781
+enabled if it's not installed the VM will
+
+00:10:51.801 --> 00:10:53.620
+not show in this phase so the
+
+00:10:53.640 --> 00:10:58.020
+virtual machine and here is the IP it's automatically detected so we'll use
+
+00:10:58.040 --> 00:11:01.058
+the same IP but instead of 80 we'll make
+
+00:11:01.078 --> 00:11:04.020
+it 180 okay then click save here is the
+
+00:11:04.040 --> 00:11:06.611
+where I put the mapping for the network and
+
+00:11:06.631 --> 00:11:08.540
+also the mapping for the IP so I
+
+00:11:08.560 --> 00:11:10.926
+will click create space this is the
+
+00:11:10.946 --> 00:11:13.380
+recovery plan if you check also that
+
+00:11:13.400 --> 00:11:16.313
+the DR side so here the recovery
+
+00:11:16.333 --> 00:11:19.980
+plans you'll find the recovery plan that
+
+00:11:20.000 --> 00:11:23.109
+were just created on the main side so now
+
+00:11:23.129 --> 00:11:25.780
+we were gonna going to to start the
+
+00:11:25.800 --> 00:11:28.620
+failover for this VM using the demigration plan the recovery plan
+
+00:11:28.640 --> 00:11:31.169
+sorry so let's first check the VM and
+
+00:11:31.189 --> 00:11:33.580
+let's create like a new file on the
+
+00:11:33.600 --> 00:11:38.100
+desktop or something to make sure that everything with delta is replicated to
+
+00:11:38.120 --> 00:11:42.716
+the DR let's open the console and we'll
+
+00:11:42.736 --> 00:11:46.740
+create file or folder here name it
+
+00:11:46.760 --> 00:11:49.581
+over so here in the desktop and then
+
+00:11:49.601 --> 00:11:52.500
+once the VM it failover there and the
+
+00:11:52.520 --> 00:11:54.600
+DR we'll check this file so maybe any
+
+00:11:54.620 --> 00:11:56.700
+once you need to failover the VM from
+
+00:11:56.720 --> 00:11:59.233
+the main that to the DR so to initiate
+
+00:11:59.253 --> 00:12:01.900
+or or restore the recovery plan from the
+
+00:12:01.920 --> 00:12:03.901
+DR side here we have the recovery plan
+
+00:12:03.921 --> 00:12:06.060
+we'll click this one first let's validate
+
+00:12:07.040 --> 00:12:09.148
+it quickly it will go through the network
+
+00:12:09.168 --> 00:12:10.860
+and IPs and all this to just make
+
+00:12:10.880 --> 00:12:13.893
+sure that we are assigned the correct network
+
+00:12:13.913 --> 00:12:15.780
+and the IP mapping so you to
+
+00:12:15.800 --> 00:12:17.535
+license you are using a demo that's why
+
+00:12:17.555 --> 00:12:19.380
+I'm showing this so we'll ignore this one
+
+00:12:19.400 --> 00:12:21.467
+that's not critical in our case so here
+
+00:12:21.487 --> 00:12:23.500
+we will start failover from this three
+
+00:12:23.520 --> 00:12:25.702
+dots click on it select the recovery plan
+
+00:12:25.722 --> 00:12:27.420
+first or you can click on on the
+
+00:12:27.440 --> 00:12:30.212
+cover plan itself and there is a failover
+
+00:12:30.232 --> 00:12:32.460
+option here we have two two types
+
+00:12:32.480 --> 00:12:33.734
+of failover the first one is the plan
+
+00:12:33.754 --> 00:12:35.420
+that's from the name it's planned failover if
+
+00:12:35.440 --> 00:12:37.377
+you need to test failover and failback
+
+00:12:37.397 --> 00:12:39.180
+for some VMs or or planned activity
+
+00:12:39.200 --> 00:12:41.558
+for the order or something so you have to
+
+00:12:41.578 --> 00:12:43.820
+go with planned failover in case of the
+
+00:12:43.840 --> 00:12:45.845
+other one is unplanned failover it will this
+
+00:12:45.865 --> 00:12:47.180
+is in case of disaster at the
+
+00:12:47.200 --> 00:12:49.056
+whole site or the main site it's not
+
+00:12:49.076 --> 00:12:51.140
+available so here you can simply run the
+
+00:12:51.160 --> 00:12:52.924
+VM to the DR side but it will take
+
+00:12:52.944 --> 00:12:55.180
+the latest snapshot or lots of snapshots so
+
+00:12:55.200 --> 00:12:58.260
+they were gonna to we're going to proceed with the planned failover
+
+00:12:58.280 --> 00:13:01.230
+selecting this option and this from here this
+
+00:13:01.250 --> 00:13:03.540
+is the main to the local easy which
+
+00:13:03.560 --> 00:13:05.724
+is local easy mean here the DR the site
+
+00:13:05.744 --> 00:13:07.740
+that were run the failover for me so
+
+00:13:07.760 --> 00:13:09.393
+I have one entity here so I will
+
+00:13:09.413 --> 00:13:11.460
+click failover and then you have to type
+
+00:13:11.480 --> 00:13:14.493
+failover to start and then click on failover
+
+00:13:14.513 --> 00:13:16.860
+will happen now yeah this is the
+
+00:13:16.880 --> 00:13:18.754
+same this is the same warning that we
+
+00:13:18.774 --> 00:13:20.700
+are receiving the validation so as I'm
+
+00:13:20.720 --> 00:13:24.004
+said it's not it's not a showstopper for us
+
+00:13:24.024 --> 00:13:26.540
+so cute it so anyway so what will
+
+00:13:26.560 --> 00:13:29.193
+happen now we have three phases the
+
+00:13:29.213 --> 00:13:32.300
+first phase is start replication sync for
+
+00:13:32.320 --> 00:13:35.033
+the VM this is the first initial thing to
+
+00:13:35.053 --> 00:13:37.500
+sync the data okay and then power off
+
+00:13:37.520 --> 00:13:39.384
+the VM in the main site and then
+
+00:13:39.404 --> 00:13:41.740
+start the replication again to think the
+
+00:13:41.760 --> 00:13:44.030
+data between the loss the same and the
+
+00:13:44.050 --> 00:13:46.380
+power off process and after that it the
+
+00:13:46.400 --> 00:13:49.056
+VM will be registered and power on on the
+
+00:13:49.076 --> 00:13:51.340
+on the DR so let's check the status
+
+00:13:51.360 --> 00:13:53.235
+for this one here is the tasks this is
+
+00:13:53.255 --> 00:13:55.180
+the validation the old one that we have
+
+00:13:55.200 --> 00:13:58.079
+warning on this so this is the failover
+
+00:13:58.099 --> 00:14:00.680
+so this is the same warning for the
+
+00:14:00.700 --> 00:14:03.894
+elections so this is the failover let's monitor
+
+00:14:03.914 --> 00:14:05.740
+it from here and by the end
+
+00:14:05.760 --> 00:14:08.102
+if the all the tasks get successfully we'll
+
+00:14:08.122 --> 00:14:09.860
+check the VM here and the on the
+
+00:14:09.880 --> 00:14:12.432
+DR site takes some time so now we have
+
+00:14:12.452 --> 00:14:15.140
+some progress let's check this VM on the
+
+00:14:15.160 --> 00:14:17.287
+main side the status of this on the main
+
+00:14:17.307 --> 00:14:19.220
+side if you search for the name it's
+
+00:14:19.240 --> 00:14:21.525
+not registered so that mean as the
+
+00:14:21.545 --> 00:14:24.440
+VM is already migrated and and unregistered
+
+00:14:24.460 --> 00:14:26.608
+from the main side so let's check it from
+
+00:14:26.628 --> 00:14:28.300
+you now so now this is the first
+
+00:14:28.340 --> 00:14:31.319
+phase the initial the delta sync and this
+
+00:14:31.339 --> 00:14:33.880
+is the virtual machine power on the
+
+00:14:33.900 --> 00:14:36.882
+on the on the DR side and this is
+
+00:14:36.902 --> 00:14:40.520
+the re-IP task so let's check now the VM
+
+00:14:40.540 --> 00:14:42.680
+let's come up here or not if we search
+
+00:14:42.700 --> 00:14:44.840
+with DR yeah you will find the VM here
+
+00:14:44.860 --> 00:14:47.180
+and let's launch the console check the IP
+
+00:14:47.200 --> 00:14:49.120
+it reflects with the new IP or not
+
+00:14:49.140 --> 00:14:51.504
+okay this is the file that we
+
+00:14:51.524 --> 00:14:55.120
+have just created before the failover that's
+
+00:14:55.200 --> 00:14:58.902
+already taken and here let's check the IP
+
+00:14:58.922 --> 00:15:02.260
+for the machine okay now it takes the
+
+00:15:02.280 --> 00:15:06.420
+IP that we are already mad 180 so automatically the replication back is
+
+00:15:06.440 --> 00:15:08.683
+configured and once once we replicate the VM
+
+00:15:08.703 --> 00:15:10.380
+or failover the VM to the DR it's
+
+00:15:10.400 --> 00:15:15.060
+automatically protect or make a reverse replication between it's it will be from
+
+00:15:15.080 --> 00:15:16.614
+the DR side to the main site to just
+
+00:15:16.634 --> 00:15:18.340
+in case if you need to failback with the
+
+00:15:18.360 --> 00:15:20.573
+data and all this stuff so let's go
+
+00:15:20.593 --> 00:15:23.380
+open the console again and let's update this
+
+00:15:23.420 --> 00:15:26.683
+file I will make it after a load because
+
+00:15:26.703 --> 00:15:29.720
+we need to check once we failback the
+
+00:15:29.740 --> 00:15:32.052
+35 will get with this name or well you
+
+00:15:32.072 --> 00:15:34.200
+need to make sure that the delta is
+
+00:15:34.220 --> 00:15:37.052
+synced or or not now go and do
+
+00:15:37.072 --> 00:15:40.760
+the failback failback who are using the
+
+00:15:40.780 --> 00:15:42.975
+same recovery plan but from the main site
+
+00:15:42.995 --> 00:15:44.920
+to the site that will you recover or
+
+00:15:44.940 --> 00:15:47.814
+or you need to fail over the VM into to
+
+00:15:47.834 --> 00:15:50.560
+be a primary on the site so from here
+
+00:15:50.580 --> 00:15:53.167
+we'll go to recovery plans and select this
+
+00:15:53.187 --> 00:15:55.340
+one well it's the same steps as the
+
+00:15:55.360 --> 00:15:59.718
+failover okay click failover plant and just
+
+00:15:59.738 --> 00:16:03.180
+click failover here and hit now it
+
+00:16:03.200 --> 00:16:04.578
+will do the same steps as we did
+
+00:16:04.598 --> 00:16:06.500
+while we're doing the failover from the main
+
+00:16:06.520 --> 00:16:08.485
+to the DR now we're just doing the failover
+
+00:16:08.505 --> 00:16:10.100
+pack or failover from the DR to the
+
+00:16:10.120 --> 00:16:13.354
+main site so the VM is migrated on the
+
+00:16:13.374 --> 00:16:16.780
+DR now let's check this here this is the
+
+00:16:16.800 --> 00:16:19.595
+DR if we yeah well it gets forward
+
+00:16:19.615 --> 00:16:23.320
+on and unregistered from here now let's check
+
+00:16:23.340 --> 00:16:25.889
+it at this here in the main site it's
+
+00:16:25.909 --> 00:16:28.320
+doing this to the IP yeah it's it's
+
+00:16:28.340 --> 00:16:31.407
+completed so let's check the VM status here
+
+00:16:31.427 --> 00:16:33.920
+yeah here is this one and it should
+
+00:16:33.940 --> 00:16:36.270
+be failback with the old IP which is 80
+
+00:16:36.290 --> 00:16:38.440
+and let's turn to the console and we
+
+00:16:38.460 --> 00:16:40.049
+should also see the file that we
+
+00:16:40.069 --> 00:16:42.160
+have renamed before the failback and let's
+
+00:16:42.180 --> 00:16:49.500
+log into the machine yeah yeah this is the file that's after
+
+00:16:49.520 --> 00:16:51.461
+failover this is the name that we are
+
+00:16:51.481 --> 00:16:53.580
+put and let's check the IP it's revisted
+
+00:16:53.600 --> 00:16:55.860
+back to the original IP or not okay so
+
+00:16:55.880 --> 00:16:58.140
+now let's go back with the original IP
+
+00:16:58.160 --> 00:17:00.815
+and also the delta that or any change that
+
+00:17:00.835 --> 00:17:02.980
+has been done on the DR let's back
+
+00:17:03.000 --> 00:17:05.307
+now to the original site with the changes
+
+00:17:05.327 --> 00:17:07.180
+so guys this is simply the DR end
+
+00:17:07.200 --> 00:17:13.120
+to end and was have to present central paired protection policy assigned by
+
+00:17:13.140 --> 00:17:15.060
+category and then we have done the
+
+00:17:15.080 --> 00:17:17.400
+recovery plan from from the main failover
+
+00:17:17.420 --> 00:17:21.040
+from the main to the DR and from the DR
+
+00:17:21.060 --> 00:17:24.680
+to the main site and as we see that the
+
+00:17:24.700 --> 00:17:27.718
+changes that happen on the VM regarding the
+
+00:17:27.738 --> 00:17:30.120
+files it sink it back because once
+
+00:17:30.140 --> 00:17:32.325
+you fail failover the VM to the DR
+
+00:17:32.345 --> 00:17:34.920
+site there is a to automatically revised
+
+00:17:34.940 --> 00:17:41.180
+application configured automatic or automatically enabled so this is quickly
+
+00:17:41.200 --> 00:17:43.372
+what we have in the DR end to end and
+
+00:17:43.392 --> 00:17:45.860
+I'm really sorry because there is a lot of
+
+00:17:45.880 --> 00:17:48.309
+warnings and this stuff because I'm using
+
+00:17:48.329 --> 00:17:50.220
+as I said a very limited library
+
+00:17:50.240 --> 00:17:55.060
+sources so thank you guys for watching
