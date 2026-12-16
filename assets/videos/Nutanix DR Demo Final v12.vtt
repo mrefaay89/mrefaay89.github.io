@@ -316,13 +316,13 @@ to the VM let's quickly check the VM
 settings, yeah the IP it's assigned it has a static
 
 00:05:06.813 --> 00:05:09.220
-IP and also has a empty CD room or not,
+IP and also has an empty CD-ROM or not,
 
 00:05:10.120 --> 00:05:12.381
 let's see what the VM, okay we have
 
 00:05:12.401 --> 00:05:15.380
-the NGT uninstalled and also let's let's quick
+the NGT installed, and also let's quickly
 
 00:05:15.960 --> 00:05:18.549
 check this one, so we have here the NGT is
@@ -427,7 +427,7 @@ start it immediately and then click next, so here this
 is the configuration site A and site B and
 
 00:06:54.760 --> 00:06:56.744
-the clusters, now we'll configure the schedule schedule
+the clusters, now we'll configure the schedule
 
 00:06:56.764 --> 00:06:58.020
 mean here the RPO, the required RPO
@@ -469,7 +469,7 @@ the application that you will be replicated the requirement
 for the RPO you can configure it from
 
 00:07:26.360 --> 00:07:29.943
-here hours days or or minutes but here minutes
+here hours days or minutes but here minutes
 
 00:07:29.963 --> 00:07:33.780
 it will be configured as starting from 60 minutes
@@ -526,7 +526,7 @@ the VM name and oldest from here this is the VM
 the entity name and this is the cluster and this
 
 00:08:17.761 --> 00:08:20.180
-is still not protected so once we add the the
+is still not protected so once we add the
 
 00:08:20.200 --> 00:08:22.133
 category to the protection policy once I will
@@ -613,7 +613,7 @@ will select it click on that then click next and
 from here this is the network mapping and also the
 
 00:09:39.160 --> 00:09:41.442
-the IP mapping and I will I will configure it
+ IP mapping and I will I will configure it
 
 00:09:41.462 --> 00:09:43.540
 but once we select this one so figure the
@@ -628,13 +628,13 @@ one as the test is different approach and
 we'll go directly to a planned failover here I
 
 00:09:51.704 --> 00:09:54.820
-would select the the subnet that the VLAN already
+would select the subnet that the VLAN already
 
 00:09:54.840 --> 00:09:57.638
 attached to it and on the other side I will
 
 00:09:57.658 --> 00:10:00.980
-select the the target subnet that the VM during the
+select the target subnet that the VM during the
 
 00:10:01.000 --> 00:10:03.358
 failover will map into this subnet so here
@@ -727,7 +727,7 @@ plans you'll find the recovery plan that
 were just created on the main side so now
 
 00:11:23.129 --> 00:11:25.780
-we were gonna going to to start the
+we're going to start the
 
 00:11:25.800 --> 00:11:28.620
 failover for this VM using the demigration plan the recovery plan
@@ -763,7 +763,7 @@ once you need to failover the VM from
 the main that to the DR so to initiate
 
 00:11:59.253 --> 00:12:01.900
-or or restore the recovery plan from the
+or restore the recovery plan from the
 
 00:12:01.920 --> 00:12:03.901
 DR side here we have the recovery plan
@@ -799,13 +799,13 @@ we will start failover from this three
 dots click on it select the recovery plan
 
 00:12:25.722 --> 00:12:27.420
-first or you can click on on the
+first or you can click on the
 
 00:12:27.440 --> 00:12:30.212
 cover plan itself and there is a failover
 
 00:12:30.232 --> 00:12:32.460
-option here we have two two types
+option here we have two types
 
 00:12:32.480 --> 00:12:33.734
 of failover the first one is the plan
@@ -817,7 +817,7 @@ that's from the name it's planned failover if
 you need to test failover and failback
 
 00:12:37.397 --> 00:12:39.180
-for some VMs or or planned activity
+for some VMs or planned activity
 
 00:12:39.200 --> 00:12:41.558
 for the order or something so you have to
@@ -907,7 +907,7 @@ data between the loss the same and the
 power off process and after that it the
 
 00:13:46.400 --> 00:13:49.056
-VM will be registered and power on on the
+VM will be registered and power on the
 
 00:13:49.076 --> 00:13:51.340
 on the DR so let's check the status
@@ -952,7 +952,7 @@ side if you search for the name it's
 not registered so that mean as the
 
 00:14:21.545 --> 00:14:24.440
-VM is already migrated and and unregistered
+VM is already migrated and unregistered
 
 00:14:24.460 --> 00:14:26.608
 from the main side so let's check it from
@@ -1000,7 +1000,7 @@ for the machine okay now it takes the
 IP that we are already mad 180 so automatically the replication back is
 
 00:15:06.440 --> 00:15:08.683
-configured and once once we replicate the VM
+configured and once we replicate the VM
 
 00:15:08.703 --> 00:15:10.380
 or failover the VM to the DR it's
@@ -1033,10 +1033,10 @@ we need to check once we failback the
 need to make sure that the delta is
 
 00:15:34.220 --> 00:15:37.052
-synced or or not now go and do
+synced or not now go and do
 
 00:15:37.072 --> 00:15:40.760
-the failback failback who are using the
+the failback who are using the
 
 00:15:40.780 --> 00:15:42.975
 same recovery plan but from the main site
@@ -1045,7 +1045,7 @@ same recovery plan but from the main site
 to the site that will you recover or
 
 00:15:44.940 --> 00:15:47.814
-or you need to fail over the VM into to
+ you need to fail over the VM into to
 
 00:15:47.834 --> 00:15:50.560
 be a primary on the site so from here
@@ -1111,7 +1111,7 @@ should also see the file that we
 have renamed before the failback and let's
 
 00:16:42.180 --> 00:16:49.500
-log into the machine yeah yeah this is the file that's after
+log into the machine yeah this is the file that's after
 
 00:16:49.520 --> 00:16:51.461
 failover this is the name that we are
@@ -1144,7 +1144,7 @@ to end and was have to present central paired protection policy assigned by
 category and then we have done the
 
 00:17:15.080 --> 00:17:17.400
-recovery plan from from the main failover
+recovery plan from the main failover
 
 00:17:17.420 --> 00:17:21.040
 from the main to the DR and from the DR
